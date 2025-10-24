@@ -1,0 +1,96 @@
+﻿@model IEnumerable<SisremaPrueba.Models.Docente>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NOMBRE)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.APPATERNO)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.APMATERNO)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SEXO)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DIRECCION)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TELEFONOCELULAR)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TELEFONOFIJO)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EMAIL)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FECHACONTRATO)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MODALIDADCONTRATO)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BMODALIDAD)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NOMBRE)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.APPATERNO)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.APMATERNO)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SEXO.NOMBRE)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DIRECCION)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TELEFONOCELULAR)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TELEFONOFIJO)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EMAIL)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FECHACONTRATO)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MODALIDADCONTRATO.DESCRIPCION)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BMODALIDAD)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.IDDOCENTE">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.IDDOCENTE">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.IDDOCENTE">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
